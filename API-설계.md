@@ -6,7 +6,7 @@
 ```json
 {
   "count": 3,
-  "cardStatusName: "해야 할 일",
+  "cardStatusName": "해야 할 일",
   "cards": [
     {
       "userId": "todoUser1",
