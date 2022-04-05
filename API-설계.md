@@ -6,29 +6,23 @@
 ```json
 {
   "count": 3,
+  "cardStatusName: "해야 할 일",
   "cards": [
     {
       "userId": "todoUser1",
       "title": "해야 할 일 제목 11",
-      "contents": "뭘 해야 할까11?",
-      "cardStatus": {
-        "name": "해야 할 일"
-      }
+      "contents": "뭘 해야 할까11?"
     },
     {
       "userId": "todoUser2",
       "title": "해야 할 일 제목 22",
-      "contents": "뭘 해야 할까 22?",
-      "cardStatus": {
-        "name": "해야 할 일"
+      "contents": "뭘 해야 할까 22?"
       }
     },
     {
       "userId": "todoUser3",
       "title": "해야 할 일 제목 33",
-      "contents": "뭘 해야 할까 33?",
-      "cardStatus": {
-        "name": "해야 할 일"
+      "contents": "뭘 해야 할까 33?"
       }
     }
   ]
