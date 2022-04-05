@@ -24,7 +24,7 @@
       }
     },
     {
-      "userId": "todoUser",
+      "userId": "todoUser3",
       "title": "해야 할 일 제목 33",
       "contents": "뭘 해야 할까 33?",
       "cardStatus": {
@@ -37,6 +37,49 @@
 ### 2. 활동기록 목록 조회
   - URL : `/histories`
   - JSON Response 예시
+```json
+{
+  "count": 4,
+  "histories": [
+    {
+      "cardAction": "UPDATE",
+      "userId": "user1",
+      "cardTitle": "제목 수정 후",
+      "cardTitleBefore": "제목 수정 전",
+      "cardStatusBefore": "",
+      "cardStatus": "TODO",
+      "createdAt": "2022-04-08T21:34:55"
+    },
+    {
+      "cardAction": "ADD",
+      "userId": "user1",
+      "cardTitle": "제목",
+      "cardTitleBefore": "",
+      "cardStatusBefore": "",
+      "cardStatus": "",
+      "createdAt": "2022-04-08T21:34:55"
+    },
+    {
+      "cardAction": "MOVE",
+      "userId": "user1",
+      "cardTitle": "제목",
+      "cardTitleBefore": "",
+      "cardStatusBefore": "DONE",
+      "cardStatus": "TODO",
+      "createdAt": "2022-04-08T21:34:55"
+    },
+    {
+      "cardAction": "DELETE",
+      "userId": "user1",
+      "cardTitle": "제목",
+      "cardTitleBefore": "",
+      "cardStatusBefore": "",
+      "cardStatus": "TODO",
+      "createdAt": "2022-04-08T21:34:55"
+    }
+  ]
+}
+```
 
 - - -
 
@@ -83,6 +126,7 @@
 
 ### 2. 카드 이동
   - URL : `/cards/{new-status}`
+    - new-status 값으로는 현재 TODO, ONGOING, DONE 3가지 가능
   - JSON Request 예시
 ```json
 {
