@@ -1,38 +1,143 @@
-## GET
-### 1. 카드 목록 조회
-  - URL : `/cards?cardStatus=TODO`
-    - `cardStatus` 값으로는 현재 `TODO, ONGOING, DONE` 3가지 가능
-  - JSON Response 예시
+## Card 관련
+
+### Card GET
+
+#### 카드 목록 조회
+
+- URL : `/cards?cardStatus=TODO`
+  - `cardStatus` 값으로는 현재 `TODO, ONGOING, DONE` 3가지 가능
+- JSON Response 예시
+
+```json
+[
+    {
+        "id": 1,
+        "userId": "damon",
+        "title": "github 공부하기",
+        "contents": "add, commit, push 공부",
+        "cardStatusName": "해야할 일"
+    },
+    {
+        "id": 2,
+        "userId": "ader",
+        "title": "공부하기",
+        "contents": "뭐든 좀 하기",
+        "cardStatusName": "해야할 일"
+    },
+    {
+        "id": 3,
+        "userId": "honux",
+        "title": "운동하기",
+        "contents": "주짓수 하러가기",
+        "cardStatusName": "해야할 일"
+    }
+]
+```
+
+### Card POST
+
+#### 카드 생성
+
+- URL : `/cards`
+- JSON Request 예시
+
 ```json
 {
-  "count": 3,
-  "cardStatusName": "해야 할 일",
-  "cards": [
-    {
-      "userId": "todoUser1",
-      "title": "해야 할 일 제목 11",
-      "contents": "뭘 해야 할까11?"
-    },
-    {
-      "userId": "todoUser2",
-      "title": "해야 할 일 제목 22",
-      "contents": "뭘 해야 할까 22?"
-    },
-    {
-      "userId": "todoUser3",
-      "title": "해야 할 일 제목 33",
-      "contents": "뭘 해야 할까 33?"
-    }
-  ]
+    "title": "todo title",
+    "contents": "todo contents",
+    "cardStatus": "TODO"
 }
 ```
-### 2. 활동기록 목록 조회
-  - URL : `/histories`
-  - JSON Response 예시
+
+- JSON Response 예시
+
 ```json
 {
-  "count": 4,
-  "histories": [
+    "id": 1,
+    "userId": "damon",
+    "title": "github 공부하기",
+    "contents": "add, commit, push 공부",
+    "cardStatusName": "해야할 일"
+}
+```
+
+### Card PATCH
+
+#### 카드 수정
+
+- URL : `/cards`
+- JSON Request 예시
+
+```json
+{
+    "id": 2,
+    "title": "modified title example",
+    "contents": "modified contents example"
+}
+```
+
+- JSON Response 예시
+
+```json
+{
+    "id": 2,
+    "userId": "ader",
+    "title": "공부하기",
+    "contents": "뭐든 좀 하기",
+    "cardStatusName": "해야할 일"
+}
+```
+#### 카드 이동
+
+- URL : `/cards/{new-status}`
+  - new-status 값으로는 현재 TODO, ONGOING, DONE 3가지 가능
+- JSON Request 예시
+
+```json
+{
+    "id": 3
+}
+```
+
+- JSON Response 예시
+
+```json
+{
+    "id": 3,
+    "userId": "honux",
+    "title": "운동하기",
+    "contents": "주짓수 하러가기",
+    "cardStatusName": "해야할 일"
+}
+```
+
+### Card DELETE
+
+#### 카드 삭제
+
+- URL : `/cards`
+- JSON Request 예시
+
+```json
+{
+  "CardDeleteRequest": {
+    "id": "1"
+  }
+}
+```
+- - -
+
+## History 관련
+
+### History GET
+
+#### 활동기록 목록 조회
+
+- URL : `/histories`
+- JSON Response 예시
+
+```json
+[
     {
       "cardAction": "UPDATE",
       "userId": "user1",
@@ -69,74 +174,28 @@
       "cardStatus": "TODO",
       "createdAt": "2022-04-08T21:34:55"
     }
-  ]
-}
+]
 ```
 
 - - -
 
-## POST
-### 1. 카드 등록 
-  - URL : `/cards`
-  - JSON Request 예시
-```json
-{
-  "CardRegistrationRequest": {
-    "title": "카드 제목",
-    "contents": "카드 내용",
-    "cardStatus": "TODO"
-  }
-}
-```
+## User 관련
 
-### 2. 회원 등록
-  - URL : `/users`
-  - JSON Request 예시
+### User POST
+
+#### 회원 등록
+
+- URL : `/users`
+- JSON Request 예시
+
 ```json
 {
-  "UserRegistrationRequest": {
     "userId": "사용자 아이디",
     "password": "비밀번호"
-  }
 }
 ```
+
+- JSON Response 예시
+  - 추후 업데이트
+
 - - -
-
-## PATCH
-### 1. 카드 수정 
-  - URL : `/cards`
-  - JSON Request 예시
-```json
-{
-  "CardUpdateRequest": {
-    "id": "1",
-    "title": "수정 제목",
-    "contents": "수정 내용"
-  }
-}
-```
-
-### 2. 카드 이동
-  - URL : `/cards/{new-status}`
-    - new-status 값으로는 현재 TODO, ONGOING, DONE 3가지 가능
-  - JSON Request 예시
-```json
-{
-  "CardMoveRequest": {
-    "id": "1"
-  }
-}
-```
-- - -
-
-## DELETE
-### 카드 삭제
-  - URL : `/cards`
-  - JSON Request 예시
-```json
-{
-  "CardDeleteRequest": {
-    "id": "1"
-  }
-}
-```
