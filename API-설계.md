@@ -61,7 +61,7 @@
 }
 ```
 
-### Card PATCH
+### Card PUT
 
 #### 카드 수정
 
@@ -87,15 +87,19 @@
     "cardStatusName": "해야할 일"
 }
 ```
+
+### Card PATCH
+
 #### 카드 이동
 
-- URL : `/cards/{new-status}`
+- URL : `/cards`
   - new-status 값으로는 현재 TODO, ONGOING, DONE 3가지 가능
 - JSON Request 예시
 
 ```json
 {
     "id": 3
+    "newStatus": TODO
 }
 ```
 
@@ -125,6 +129,7 @@
   }
 }
 ```
+
 - - -
 
 ## History 관련
