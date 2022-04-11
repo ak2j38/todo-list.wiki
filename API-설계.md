@@ -144,40 +144,40 @@
 ```json
 [
     {
-      "cardAction": "UPDATE",
-      "userId": "user1",
-      "cardTitle": "제목 수정 후",
-      "cardTitleBefore": "제목 수정 전",
-      "cardStatusBefore": "",
-      "cardStatus": "TODO",
-      "createdAt": "2022-04-08T21:34:55"
+        "cardAction": "MOVE",
+        "userId": "test1",
+        "cardTitle": "카드 제목 1",
+        "cardTitleBefore": "카드 제목 1",
+        "cardStatus": "TODO",
+        "cardStatusBefore": "ONGOING",
+        "createdAt": "2022-04-11T10:52:29.248343"
     },
     {
-      "cardAction": "ADD",
-      "userId": "user1",
-      "cardTitle": "제목",
-      "cardTitleBefore": "",
-      "cardStatusBefore": "",
-      "cardStatus": "",
-      "createdAt": "2022-04-08T21:34:55"
+        "cardAction": "UPDATE",
+        "userId": "test2",
+        "cardTitle": "카드 제목 2",
+        "cardTitleBefore": "카드 제목 이전 2",
+        "cardStatus": "DONE",
+        "cardStatusBefore": "DONE",
+        "createdAt": "2022-04-11T10:52:29.24877"
     },
     {
-      "cardAction": "MOVE",
-      "userId": "user1",
-      "cardTitle": "제목",
-      "cardTitleBefore": "",
-      "cardStatusBefore": "DONE",
-      "cardStatus": "TODO",
-      "createdAt": "2022-04-08T21:34:55"
+        "cardAction": "DELETE",
+        "userId": "test3",
+        "cardTitle": "",
+        "cardTitleBefore": "카드 제목 이전 3",
+        "cardStatus": "UNCLASSIFIED",
+        "cardStatusBefore": "ONGOING",
+        "createdAt": "2022-04-11T10:52:29.250511"
     },
     {
-      "cardAction": "DELETE",
-      "userId": "user1",
-      "cardTitle": "제목",
-      "cardTitleBefore": "",
-      "cardStatusBefore": "",
-      "cardStatus": "TODO",
-      "createdAt": "2022-04-08T21:34:55"
+        "cardAction": "ADD",
+        "userId": "test4",
+        "cardTitle": "카드 제목 4",
+        "cardTitleBefore": "",
+        "cardStatus": "ONGOING",
+        "cardStatusBefore": "UNCLASSIFIED",
+        "createdAt": "2022-04-11T10:52:29.250888"
     }
 ]
 ```
