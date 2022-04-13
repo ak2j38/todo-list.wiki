@@ -204,3 +204,87 @@
   - 추후 업데이트
 
 - - -
+
+# 컬럼 관련 API
+
+## 컬럼 추가
+
+* METHOD : GET
+* URL : http://localhost:8080/columns
+* request body
+
+```json
+{
+    "title": "해야만 할 것 같은 일"
+}
+```
+
+* response body
+
+```json
+{
+    "id": 4,
+    "title": "해야만 할 것 같은 일",
+    "order": 3000.0
+}
+```
+
+## 컬럼 제목 수정
+
+* METHOD : POST
+* URL : http://localhost:8080/columns
+* request body
+
+```json
+{
+    "id": 2,
+    "title": "하고 있을까"
+}
+```
+
+* response body
+
+```json
+{
+    "id": 2,
+    "title": "하고 있을까",
+    "order": 1000.0
+}
+```
+
+## 컬럼 이동
+
+* METHOD : PATCH
+* URL : http://localhost:8080/columns
+* request body
+  * 이동할 곳 왼쪽 컬럼 , 오른쪽 컬럼의 order data를 보내는게 나은지 id만 보내는게 나은지 고민 중
+  * FE와 어떤 방식이 나은지 협의 필요 
+```json
+{
+    "id": 3,
+    "orderOfLeftColumn": 1000.0,
+    "orderOfRightColumn": 2000.0
+}
+```
+
+* response body
+
+```json
+{
+    "id": 3,
+    "title": "완료한 일",
+    "order": 1500.0
+}
+```
+
+## 컬럼 삭제
+
+* METHOD : DELETE
+* URL : http://localhost:8080/columns
+* request body
+  * SOFT DELETE 사용
+  * 삭제하고자 하는 컬럼 id만 바디에 담아 요청
+
+```json
+1
+```
