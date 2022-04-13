@@ -209,7 +209,7 @@
 
 ## 컬럼 추가
 
-* METHOD : GET
+* METHOD : POST
 * URL : http://localhost:8080/columns
 * request body
 
@@ -231,7 +231,7 @@
 
 ## 컬럼 제목 수정
 
-* METHOD : POST
+* METHOD : PUT
 * URL : http://localhost:8080/columns
 * request body
 
